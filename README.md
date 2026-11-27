@@ -474,6 +474,18 @@ Scatter of the wines on the PC1-PC2 plane in one colour (figures/B3_pc1_pc2.png)
 
 Scree plot (figures/B3_scree.png): the bars drop sharply from PC1 (0.36) and PC2 (0.19) to PC3 (0.11) and then flatten, so there is an elbow at about PC3; the cumulative curve crosses the 0.9 line between PC7 and PC8 (0.8934 and 0.9202).
 
+### Raw versus scaled PCA (summary of B2 and B3)
+
+| | raw data (B2) | scaled data (B3) |
+|---|---|---|
+| PC1 share of the variance | 0.9981 | 0.3620 |
+| PC1 + PC2 | 0.9998 | 0.5541 |
+| components needed for 90% | 1 | 8 |
+| what PC1 is | proline alone (loading 0.9998) | phenol axis (flavanoids 0.423, total_phenols 0.395, od280/od315 0.376, nonflavanoid_phenols -0.299) |
+| K-Means (k = 3) agreement with the cultivars, B6 | 0.702 | 0.966 |
+
+Without scaling, PCA reports the units, not the chemistry: proline has a standard deviation of 315 and nonflavanoid_phenols of 0.12 (B1), so PC1 is proline and carries 99.8% of the variance. After scaling every measurement has the same weight, the information is spread over several components (8 are needed for 90%), PC1 becomes a phenol axis and PC2 a colour intensity and alcohol axis, and K-Means finds the cultivars much better (0.966 against 0.702).
+
 ### B4. K-Means
 
 K-Means was fitted on the scaled data Z (`init="k-means++"`, `max_iter=300`).
