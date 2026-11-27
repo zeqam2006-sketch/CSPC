@@ -579,3 +579,25 @@ One command that reproduces all of PW4 (data download, Session A and Session B):
 (3) Running the same command again printed "Nothing to be done (all requested files are present and up to date)". Snakemake runs a rule only if its output is missing or if one of its inputs is newer than its output; now all outputs exist and none of the inputs changed, so there is nothing to do.
 
 (4) I changed the hyperparameter TREE_DEPTH in sessionA.py from 5 to 4. Snakemake re-ran only `session_a` (reason: "Updated input files: sessionA.py") and `all` ("Input files updated by another job"); "2 of 2 steps" done. `fetch` was not re-run because it has no inputs and its output data/concrete.csv exists, so there is no reason to download the data again. `session_b` was not re-run because its only input, sessionB.py, did not change. (Note: Snakemake compares modification times. My first attempt did not trigger a re-run because I had also run sessionA.py by hand afterwards, which rewrote results/A_metrics.csv and made it newer than the script.) Afterwards I set TREE_DEPTH back to 5 and ran snakemake again, so the results in results/ match the numbers in this README.
+
+### B8. Push and report
+
+All the work of PW4 was committed and pushed to the CSPC repository from the VSCode terminal with git commands (`git add`, `git commit`, `git push`). The PW4/ folder contains the three scripts (`fetch_concrete.py`, `sessionA.py`, `sessionB.py`), the `Snakefile`, `data/` and `results/` (and `figures/` with the plots). The one command that reproduces all of PW4 is `snakemake --cores 1` (see B7).
+
+Where to find what this README reports:
+
+| required content | section |
+|---|---|
+| Session A: variables and units | A1 |
+| Session A: cleaning decisions | A2 |
+| Session A: linear equation | A4 |
+| Session A: regression and polynomial tables | A4, A5 |
+| Session A: K sweep and depth sweep | A6 |
+| Session A: metrics table, threshold table and chosen threshold | A7 |
+| Session A: importance table and physical interpretation | A8 |
+| Session B: raw versus scaled PCA comparison | B2, B3 and the summary table after B3 |
+| Session B: scree plot and loadings with chemical interpretation | B3 |
+| Session B: choice of k | B4 |
+| Session B: cluster descriptions | B5 |
+| Session B: agreement table | B6 |
+| Session B: Snakemake answers | B7 |
