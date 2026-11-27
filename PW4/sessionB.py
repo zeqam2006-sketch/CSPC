@@ -186,3 +186,23 @@ for name, lab in versions.items():
 agr_table = pd.DataFrame(rows)
 print(agr_table.round(3).to_string(index=False))
 agr_table.to_csv("results/B_agreement.csv", index=False)
+
+# ---------- Bonus: what do labels buy you? ----------
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import make_pipeline
+
+Xtr, Xte, ctr, cte = train_test_split(X, cultivar, test_size=0.25,
+                                      random_state=42, stratify=cultivar)
+pipe_full = make_pipeline(StandardScaler(), KNeighborsClassifier(5))
+pipe_pca = make_pipeline(StandardScaler(), PCA(n_components=2),
+                         KNeighborsClassifier(5))
+
+bonus_rows = []
+for name, pipe in [("scaler + KNN(5), 13 features", pipe_full),
+                   ("scaler + PCA(2) + KNN(5)", pipe_pca)]:
+    pipe.fit(Xtr, ctr)
+    bonus_rows.append({"model": name, "test accuracy": pipe.score(Xte, cte)})
+bonus_table = pd.DataFrame(bonus_rows)
+print("Bonus: train rows", len(Xtr), " test rows", len(Xte))
+print(bonus_table.round(3).to_string(index=False))

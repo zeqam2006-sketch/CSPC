@@ -601,3 +601,21 @@ Where to find what this README reports:
 | Session B: cluster descriptions | B5 |
 | Session B: agreement table | B6 |
 | Session B: Snakemake answers | B7 |
+
+### Bonus (Session B): what do labels buy you?
+
+Split: `test_size=0.25, random_state=42, stratify=cultivar` (133 training wines, 45 test wines). The scaler and the PCA are fitted inside the pipeline, on the training rows only.
+
+| model | test accuracy |
+|---|---|
+| make_pipeline(StandardScaler(), KNeighborsClassifier(5)) | 0.933 |
+| make_pipeline(StandardScaler(), PCA(n_components=2), KNeighborsClassifier(5)) | 0.933 |
+
+Both supervised models classify 42 of the 45 test wines correctly. The unsupervised K-Means agreement of B6 was 0.966 (172 of 178 wines).
+
+Why this comparison is not completely fair:
+1. The K-Means agreement is computed on all 178 wines, the same wines the clustering was fitted on, with no held-out data; the supervised accuracy is measured on 45 wines that the model never saw during training.
+2. The agreement uses the labels afterwards to name every cluster (the most common cultivar of each cluster), a favourable matching chosen after seeing the answers; the supervised models get no such help.
+3. The test set is very small: one wine is 1/45 = 2.2 points, so 0.933 against 0.966 is a difference of about one to two wines and depends on the split; it is not a meaningful gap.
+
+So here the labels do not give a clearly higher accuracy: the chemistry alone had already revealed almost the same structure (B6). What the labels give is a model that can name the cultivar of a new wine, and an honest accuracy measured on unseen wines. The PCA with only 2 components loses nothing (0.933 in both cases, as in B6 where K-Means gave 0.966 with both).
