@@ -234,6 +234,8 @@ Fitted model (strength in MPa, ingredients in kg/m^3, age in days):
 
 strength = -23.39 + 0.1167*cement + 0.0981*slag + 0.0846*ash - 0.1314*water + 0.3315*superplastic + 0.0155*coarse_agg + 0.0207*fine_agg + 0.1106*age
 
+Units of the coefficients: each ingredient coefficient is in MPa per kg/m^3, the age coefficient is in MPa per day and the intercept (-23.39) is in MPa.
+
 | metric | value |
 |---|---|
 | train RMSE | 10.00 MPa |
