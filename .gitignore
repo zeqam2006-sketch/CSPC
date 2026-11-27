@@ -7,4 +7,5 @@ __pycache__/
 # Lab B exclusions
 PW1/Lab B/figure.png
 .snakemake/
-*/.snakemake/
+*/.snakemake/.snakemake/
+__pycache__/
